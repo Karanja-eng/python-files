@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang = "en">
+<head>
+    <meta charset ="UTF_8">
+    <meta name="viewport" content ="width=device-width, initial-scale=1.0">
+    <title>Jumia Clone</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename = 'style.css') }}">
+</head>
+<body>
+    <h1>Post Item</h1>
+    <form method="POST">
+        <input type="text" name="title" placeholder="Item Title" required>
+        <textarea name="number" name="price" placeholder="Price" step="0.01" required></textarea>
+        <input type="nymber" name="price" placeholder="Price" step="0.01" required>
+        <button type="submit">Post Item</button>
+    </form>
+</body>
+</html>

@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Loan Statistics{% endblock %} 
+{% block content %}
+
+<div class="container mx-auto">
+    <div class="grid grid-cols-4 gap-4 mb-6">
+        <div class="bg-white p-4 rounded-lg shadow">
+            <h3 class="text-gray-500">Total Disbursed</h3>
+            <p class="text-2xl font-bold">KES {{ total_disbursed }}</p>
+        </div>
+        <div class="bg-white p-4 rounded-lg shadow">
+            <h3 class="text-gray-500">Total Outstanding</h3>
+            <p class="text-2xl font-bold">KES {{ total_outstanding }}</p>
+        </div>
+        <div class="bg-white p-4 rounded-lg shadow">
+            <h3 class="text-gray-500">Average Loan Size</h3>
+            <p class="text-2xl font-bold">KES {{ average_loan_size }}</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-6 "></div>
+        <!-- Loan performance chart-->
+         <div class="bg-white p-6 rounded-lg shadow">
+            <h3 class="text-lg font-bold mb-4">Loan Performance</h3>
+            <canvas id="LoanPerformanceChart"></canvas>
+         </div>
+         <!--payment consistency  chart-->
+         <div class="bg-white p-6 rounded-lg shadow">
+            <h3 class="text-lg font-bold mb-4">Payment Consistency</h3>
+            <canvas id="paymentConsistencyChart"></canvas>
+         </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function(){
+        //Loan performance chart
+        var loanPerformanceCtx = document.getElementById('loanPerformanceChart').getContext('2d');
+        new Chart(loanPerformanceCtx, {
+            type: 'bar',
+            data: {
+                labels: {{ loan_performance_labels | tojson }},
+                datasets: [{
+                    label: 'Loan Performance',
+                    data: {{ loan_performance }} }]
+            }
+        })
+    })
+</script>

@@ -1,0 +1,58 @@
+<!doctype html>  
+<html lang="en">  
+<head>  
+    <meta charset="UTF-8">  
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">  
+    <title>Questionnaire</title>  
+    <script>  
+        function getlocation(){
+            if (navigator.geolocation){
+                navigator.geolocation.getCurrentPosition(showPosition, showError);
+
+            }else{
+                alert("Geolocation is not supported by this browser.");
+            }
+        }
+        function showPosition(position) {
+            document.getElementBuId("coordinates").value = position.coords.latitude + "," + position.coords.longitude;
+                }
+        
+        function showError(error){
+            switch(error.code){
+                case error.PERMISSION_DENIED:
+                    alert("user denied the request for Geolocation.");
+                    break;
+                case error.POSITION_UNAVAILABLE:
+                    alert("Location information is unavailale.");
+                    break;
+                case error.TIMEOUT:
+                    alert("The request to get user location time out.");
+                    break;
+                case error.UNKNOWN_ERROR:
+                    alert("An unknown eroor occured.");
+                    break;
+            }
+        }
+    </script>
+</head>
+<body onload="getlocation()">
+    <h1>Questionnaire</h1>
+    <form method="POST">
+        <label for="name">Name:</label><br>
+        <input type="text" name="name" required><br>
+
+        <label for="email">Name:</label><br>
+        <input type="email" name="email" required><br>
+
+        <label for="location">Name:</label><br>
+        <input type="text" name="location" required><br>
+
+        
+        <input type="hidden" id="coordinats" name="coordinates" required><br>
+
+        <button type="submit">submit</button>
+
+        
+    </form>
+</body>
+</html>

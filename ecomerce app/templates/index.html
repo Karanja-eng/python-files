@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang = "en">
+<head>
+    <meta charset ="UTF_8">
+    <meta name="viewport" content ="width=device-width, initial-scale=1.0">
+    <title>Jumia Clone</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename = 'style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>Jumia Clone</h1>
+        <nav>
+            {% if'username' in session %}
+                <a href="/post_item">Post Item</a>
+                <a href="/logout">Logout</a>
+                <span>Welcome, {{ session['username'] }}!</span>
+            {% else %}
+                <a href="/login">Login</a>
+                <a href="/signup">Sign Up</a>
+            {% endif %}
+        </nav>
+    </header>
+    <main>
+        <h2>Products for Sale</h2>
+        <div class="products">
+            {% for product in products %}
+            <div>
+                class="product">
+                <h3>{{ product.title }}</h3>
+                <p>{{ product.description }}</p>
+                <p>Price: ${{ product.price }}</p>
+            </div>
+            {% endfor %}
+        </div>
+        
+    </main>
+</body>
+</html>

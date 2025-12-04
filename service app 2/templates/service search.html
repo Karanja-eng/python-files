@@ -1,0 +1,99 @@
+<head>
+    <meta charset="UTF-8">
+    <title>Service Platform</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.main.css" rel="stylsheet">
+</head>
+<body class="bg-gray-100">
+    <div class="container mx-auto p-6">
+        <div class="bg-white shadow-md rounded-lg">
+            <!--Search Filter Form-->
+        
+        <form method="GET" action="/search" class="p-6 border-b">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <input type="text"
+                name="query"
+                placeholder="Search Services..."
+                value="w-full px-3 py-2 border rounded">
+                <select name="category" class="w-full px-3 py-2 border rounded">
+                    <option value="">All Categories</option>
+                    {% for category in categories %}
+                    <option value="{{ category.id }}"
+                    {% if category.id = query_params.get('category') %}selected{% endif %}>
+                    {{ category.name }}
+                </option>
+                {% endfor %}
+                </select>
+                <div class="flex space-x-2">
+                    <input type="number"
+                    name="min_price"
+                    placeholder="Min Price"
+                    value="{{query_params.get('min_price', '') }}"
+                    class="w-1/2 px-3 py-2 border rounded">
+                    <input type="number"
+                    name="max_price"
+                    placeholder="Max Price"
+                    value="{{ query_params.get('max_price', '') }}"
+                    class="w-1/2 px-3 py-2 border rounded">
+                </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                <select name="sort_by" class="w-full px-3 py-2 border rounded">
+                    <option value="created_at" {% if query_params.get('sort_by') = 'created_at' %}selected{% endif %}>
+                        Most Recent
+                    </option>
+                    <option value="price" {% if query_params.get('sort_by') = 'price' %}selected{% endif %}>
+                        Price
+                    </option>
+                    <option value="title" {% if query_params.get('sort_by') = 'title' %}selected{% endfor %}>
+                        Title
+                    </option>
+                </select>
+                <select name="sort_order" class="w-full px-3 py-2 border rounded">
+                    <option value="DESC" {% if query_params.get('sort_order') = 'DESC' %}selected{% endif %}>
+                        Descending
+                    </option>
+                    <option value="ASC" {% if query_params.get('sort_order') = 'ASC' %}selected{% endif %}>
+                        Ascending
+                    </option>
+                    
+                </select>
+            </div>
+            <button type="submit" class="mt-4 w-full bg-blue-500 text-white py-2 rounded hover:bg-blue-600">
+                Search Services
+            </button>
+        </form>
+        <!--Search Results-->
+        <h2 class="text-2xl font-bold mb-4">
+            {{ results|Length }} Service Results
+        </h2>
+        {% if results %}
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {% for service in results %}
+            <div class="bg-white border rounded-lg shadow-md p-4">
+                {% for serice in results %}
+                <div class="bg-white border rounded-lg shadow-md p-4">
+                    <h3 class="text-lg font-semibold">{{ service.title }}</h3>
+                    <p class="text-gray-600 mb-2">{{ service.description[:100] }}..</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-green600 font-bold">
+                            KSh {{ "{:.2f}".format(service.price) }}
+                        </span>
+                        <span class="text-gray-500">
+                            {{ service.category_name }}
+                        </span>
+                    </div>
+                    <div class="mt-2 text-sm text-gray-500">
+                        posted by: {{ service.provider_name }}
+                    </div>
+                    <button class="mt-3 w-full bg-blue-500 text-white py-2 rounded hover:bg-blue-600">
+                        View Details
+                    </button>
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="text-center text-gray-600">No service found matching your search criteria.</p>
+        {% endif %}
+        </div>
+    </div>
+</body>

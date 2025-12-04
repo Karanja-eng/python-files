@@ -1,0 +1,67 @@
+<head>
+    <meta charset="UTF-8">
+    <title>Service Platform</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.main.css" rel="stylsheet">
+</head>
+<body class="bg-gray-100">
+    <!--Registration page-->
+    <div class="main-h-screen flex items-center justify-center">
+        <div class="bg-white p-8 rounded-lg justify-center">
+            <h2 class="text-2xl font-bold mb-6 text-center">Service Provider Registration</h2>
+            <form method="POST" action="/register">
+                <div class="mb-4">
+                    <label clas="block text-gray-700">Username</label>
+                    <input type="text" name="username" required class="w-full px-3 py-2 border rounded">
+                </div>
+                <div class="mb-4">
+                    <label class="block text-gray-700">Email</label>
+                    <input type="email" name="email" required class="w-full px-3 py-2 border rounded">
+                </div>
+                <div class="mb-4">
+                    <label class="block text-gray-700">Password</label>
+                    <input type="password" name="password" required class="w-full px-3 py-2 border rounded">
+                </div>
+                <div class="mb-4">
+                    <label class="block text-gray-700">Account Type</label>
+                    <select name="user_type" class="w-full px-3 py-2 border rounded">
+                        <option value="service_provider">Service Provider</option>
+                        <option value="customer">Customer</option>
+                    </select>
+                </div>
+                <button type="submit" class="w-full bg-blue-500 text-white py-2 rounded hover:bg-blue-600">Register</button>
+                
+                
+            </form>
+        </div>
+    </div>
+    <!-- Create Service Listing-->
+     <div class="container mx-auto mt-10">
+        <form method="POST" action="/create_service_listing" enctype="multipart/form-data" class="bg-white p-8 rounded-lg shadow-md">
+            <h2 class="text-2xl font-bold mb-6">Create Service Listing</h2>
+            <div class="mb-4">
+                <label class="block text-gray-700">Service Title</label>
+                <input type="text" name="title" required class="w-full px-3 py-2 border rounded">
+
+            </div>
+            <div class="mb-4">
+                <label class="block text-gray-700">Description</label>
+                <textarea name="Description" class="w-full px-3 py-2 border rounded"></textarea>
+            </div>
+            <div class="mb-4">
+                <label class="block text-gray-700">Category</label>
+                <select name="category" class="w-full px-3 py-2 border rounded">
+                    {% for category in categories %}
+                    <option value="{{ category.id }}">{{ category.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="mb-4">
+                <label class="block text-gray-700">Media Files (Images, PDF, Videos)</label>
+                <input type="file" name="media_files" multiple accept="image/*,application/pdf,video/mp4" class="w-full px-3 py-2 border rounded">
+                <small class="text-gray-500">Max Video Length: 2 minutes</small>
+            </div>
+            <button type="submit" class="w-full bg-green-500 text-white py-2 rounded hover:bg-green-600">Create Listing</button>
+        </form>
+     </div>
+    
+</body>
